@@ -1,0 +1,216 @@
+{
+  "info": {
+    "name": "Assignment 7",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Books Collection",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "http://localhost:3000/collection/books"
+      }
+    },
+    {
+      "name": "Create Authors Collection",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/collection/authors",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"George Orwell\",\n  \"nationality\": \"British\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Create Capped Logs Collection",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "http://localhost:3000/collection/logs/capped"
+      }
+    },
+    {
+      "name": "Create Title Index",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "http://localhost:3000/collection/books/index"
+      }
+    },
+    {
+      "name": "Add Book",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/books",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Future\",\n  \"author\": \"John Smith\",\n  \"year\": 2020,\n  \"genres\": [\n    \"Science Fiction\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Add Multiple Books",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/books/batch",
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"title\": \"Brave New World\",\n    \"author\": \"Aldous Huxley\",\n    \"year\": 1932,\n    \"genres\": [\n      \"Science Fiction\",\n      \"Dystopian\"\n    ]\n  },\n  {\n    \"title\": \"The Road\",\n    \"author\": \"Cormac McCarthy\",\n    \"year\": 2006,\n    \"genres\": [\n      \"Drama\"\n    ]\n  },\n  {\n    \"title\": \"It\",\n    \"author\": \"Stephen King\",\n    \"year\": 1986,\n    \"genres\": [\n      \"Horror\"\n    ]\n  },\n  {\n    \"title\": \"Harry Potter\",\n    \"author\": \"J. K. Rowling\",\n    \"year\": 1997,\n    \"genres\": [\n      \"Fantasy\"\n    ]\n  },\n  {\n    \"title\": \"The Martian\",\n    \"author\": \"Andy Weir\",\n    \"year\": 2011,\n    \"genres\": [\n      \"Science Fiction\"\n    ]\n  }\n]",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Add Log",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/logs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"book_title\": \"Future\",\n  \"action\": \"borrowed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Update Book Year",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": "http://localhost:3000/books/Future"
+      }
+    },
+    {
+      "name": "Find Book By Title",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/books/title?title=Brave%20New%20World"
+      }
+    },
+    {
+      "name": "Find Books Between Years",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/books/year?from=1990&to=2010"
+      }
+    },
+    {
+      "name": "Find Books By Genre",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/books/genre?genre=Science%20Fiction"
+      }
+    },
+    {
+      "name": "Skip And Limit Books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/books/skip-limit"
+      }
+    },
+    {
+      "name": "Find Books With Integer Year",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/books/year-integer"
+      }
+    },
+    {
+      "name": "Exclude Genres",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/books/exclude-genres"
+      }
+    },
+    {
+      "name": "Delete Books Before Year",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "http://localhost:3000/books/before-year?year=2000"
+      }
+    },
+    {
+      "name": "Books After 2000 Sorted",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/books/aggregate1"
+      }
+    },
+    {
+      "name": "Books After 2000 Selected Fields",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/books/aggregate2"
+      }
+    },
+    {
+      "name": "Unwind Genres",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/books/aggregate3"
+      }
+    },
+    {
+      "name": "Join Books With Logs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/books/aggregate4"
+      }
+    }
+  ]
+}
